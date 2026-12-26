@@ -116,7 +116,17 @@ def ingest_reviews(request: IngestRequest, db: Session = Depends(get_db)):
     all_reviews = db.query(Review).filter(Review.app_package == package).all()
     rebuild_index(
         [
-            {"id": r.id, "text": r.text, "rating": r.rating, "app_package": r.app_package}
+            {
+                "id": r.id,
+                "text": r.text,
+                "rating": r.rating,
+                "date": r.date,
+                "app_package": r.app_package,
+                "language": r.language,
+                "sentiment": r.sentiment,
+                "topic": r.topic,
+                "is_spam": bool(r.is_spam),
+            }
             for r in all_reviews
         ],
         package_name=package,

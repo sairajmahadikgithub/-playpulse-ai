@@ -6,14 +6,33 @@ import re
 import unicodedata
 
 
+# Human-readable labels for stored topic buckets (used by chat summaries)
+TOPIC_LABELS: dict[str, str] = {
+    "crash": "crashes/stability",
+    "performance": "performance",
+    "pricing_ads": "ads and pricing",
+    "ui_ux": "UI and design",
+    "feature_request": "feature requests",
+    "support": "support responsiveness",
+    "general": "general feedback",
+}
+
+
+def topic_label(topic: str | None) -> str:
+    """Return a readable label for a stored topic bucket."""
+    return TOPIC_LABELS.get(topic or "", topic or "general feedback")
+
+
 class AnalysisService:
     """Deterministic analysis without external API dependencies."""
 
     # Topic keyword buckets (checked in order; first match wins)
     _TOPIC_KEYWORDS: dict[str, list[str]] = {
         "crash": [
-            "crash", "crashing", "force close", "not opening",
+            "crash", "crashes", "crashed", "crashing", "crashy", "bug", "buggy",
+            "freeze", "frozen", "force close", "not opening",
             "black screen", "force stop", "won't open", "wont open",
+            "error", "glitch", "stuck",
         ],
         "ui_ux": [
             "ui", "interface", "design", "layout", "ugly", "beautiful",
@@ -168,6 +187,43 @@ class AnalysisService:
     # -------------------------------------------------------------------
     # Convenience: analyse a full review dict
     # -------------------------------------------------------------------
+
+    # -------------------------------------------------------------------
+    # Aggregate statistics over review dicts
+    # -------------------------------------------------------------------
+
+    def aggregate_stats(self, reviews: list[dict]) -> dict:
+        """
+        Aggregate review dicts (rating/sentiment/topic/is_spam keys) into
+        the stats payload shape consumed by the analysis router and chatbot.
+        """
+        total = len(reviews)
+        by_sentiment: dict[str, int] = {}
+        by_topic: dict[str, int] = {}
+        by_rating: dict[str, int] = {}
+        spam_count = 0
+        rating_sum = 0
+
+        for r in reviews:
+            s = r.get("sentiment") or "unknown"
+            by_sentiment[s] = by_sentiment.get(s, 0) + 1
+            t = r.get("topic") or "unknown"
+            by_topic[t] = by_topic.get(t, 0) + 1
+            key = str(r.get("rating"))
+            by_rating[key] = by_rating.get(key, 0) + 1
+            rating = r.get("rating") or 0
+            rating_sum += int(rating)
+            if r.get("is_spam"):
+                spam_count += 1
+
+        return {
+            "total": total,
+            "avg_rating": round(rating_sum / total, 2) if total else 0,
+            "by_sentiment": by_sentiment,
+            "by_topic": by_topic,
+            "by_rating": by_rating,
+            "spam_count": spam_count,
+        }
 
     def analyse(self, review: dict) -> dict:
         """Run all classifiers and return a result dict."""

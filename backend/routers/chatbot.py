@@ -1,25 +1,25 @@
 """
-chatbot.py — 'Ask Your Reviews' RAG chatbot endpoint.
+chatbot.py — 'Ask Your Reviews' chatbot endpoint.
 
 Exposes POST /api/chat/query (frontend) and POST /api/chat/ (compat/tests).
-Both resolve the package through normalize_package().
+Both resolve the package through normalize_package(); answer synthesis and
+retrieval live in services/chat_service.py.
 """
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from database import get_db
 from schemas import ChatRequest, ChatResponse
-from services.package_utils import normalize_package
-from services.rag_service import query_index
+from services.chat_service import answer_question
 
 router = APIRouter(prefix="/api/chat", tags=["chatbot"])
 
 
 def _answer(request: ChatRequest, db: Session) -> ChatResponse:
-    """Shared handler: grounded answer with citations, abstains if thin."""
-    result = query_index(
+    """Shared handler: synthesized answer with citations, abstains if thin."""
+    result = answer_question(
         question=request.question,
-        package_name=normalize_package(request.package_name),
+        package_name=request.package_name,
         db_session=db,
     )
     return ChatResponse(

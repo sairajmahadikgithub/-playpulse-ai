@@ -17,9 +17,14 @@ from sqlalchemy.orm import Session
 from database import get_db
 from models import Review
 from schemas import AlertStatus, ReviewOut, ReviewsPage
+from services.analysis_service import AnalysisService
 from services.package_utils import normalize_package
 
+
 router = APIRouter(prefix="/api", tags=["analysis"])
+
+_analyser = AnalysisService()
+
 
 
 # ---------------------------------------------------------------------------
@@ -46,40 +51,32 @@ def _base_reviews_query(
 
 
 def _build_stats(package_name: str, reviews: list[Review]) -> dict:
-    """Aggregate review stats; includes frontend-friendly key aliases."""
+    """Aggregate review stats via AnalysisService; frontend-friendly aliases."""
     pkg = normalize_package(package_name)
-    total = len(reviews)
-
-    by_sentiment: dict[str, int] = {}
-    by_topic: dict[str, int] = {}
-    by_rating: dict[str, int] = {}
-    spam_count = 0
-    rating_sum = 0
-
-    for r in reviews:
-        s = r.sentiment or "unknown"
-        by_sentiment[s] = by_sentiment.get(s, 0) + 1
-        t = r.topic or "unknown"
-        by_topic[t] = by_topic.get(t, 0) + 1
-        key = str(r.rating)
-        by_rating[key] = by_rating.get(key, 0) + 1
-        rating_sum += r.rating or 0
-        if r.is_spam:
-            spam_count += 1
-
+    agg = _analyser.aggregate_stats(
+        [
+            {
+                "rating": r.rating,
+                "sentiment": r.sentiment,
+                "topic": r.topic,
+                "is_spam": bool(r.is_spam),
+            }
+            for r in reviews
+        ]
+    )
     alert = _compute_alert(pkg, reviews)
 
     return {
         "package_name": pkg,
-        "total": total,
-        "total_reviews": total,
-        "avg_rating": round(rating_sum / total, 2) if total else 0,
-        "by_sentiment": by_sentiment,
-        "sentiment_breakdown": by_sentiment,
-        "by_topic": by_topic,
-        "topic_breakdown": by_topic,
-        "by_rating": by_rating,
-        "spam_count": spam_count,
+        "total": agg["total"],
+        "total_reviews": agg["total"],
+        "avg_rating": agg["avg_rating"],
+        "by_sentiment": agg["by_sentiment"],
+        "sentiment_breakdown": agg["by_sentiment"],
+        "by_topic": agg["by_topic"],
+        "topic_breakdown": agg["by_topic"],
+        "by_rating": agg["by_rating"],
+        "spam_count": agg["spam_count"],
         "alert_count": 1 if alert.spike_detected else 0,
         "alert": alert.model_dump(),
     }

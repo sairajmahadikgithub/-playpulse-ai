@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { chatQuery } from '../api.js';
 
-const ABSTAIN_PHRASES = ['insufficient evidence', 'not enough review evidence'];
+const ABSTAIN_PHRASES = ['insufficient evidence', 'enough review evidence'];
 
 const isAbstentionText = (text) =>
   typeof text === 'string' &&
