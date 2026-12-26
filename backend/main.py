@@ -5,6 +5,7 @@ COMPLIANCE: No code path posts reviews, ratings, or replies to Google Play Store
 All generated text is DRAFT ONLY for human review and manual posting.
 """
 import logging
+import os
 from contextlib import asynccontextmanager
 
 from dotenv import load_dotenv
@@ -39,11 +40,15 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# CORS — allow local frontend dev servers
+# CORS — local dev servers plus any origins from CORS_ORIGINS (comma-separated).
+_origins = ["http://localhost:5173", "http://localhost:3000"]
+_extra = os.environ.get("CORS_ORIGINS", "")
+_origins += [o.strip() for o in _extra.split(",") if o.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],
-    allow_credentials=True,
+    allow_origins=_origins or ["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -75,3 +80,14 @@ app.include_router(apps_router)
 def health_check():
     """Simple health probe."""
     return {"status": "ok", "version": "1.0.0"}
+
+
+# Serve the built frontend (frontend/dist) from the same origin as the API.
+# Mounted last so /api/* routes keep precedence; enables a single deploy URL.
+_STATIC_DIR = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), "..", "frontend", "dist")
+)
+if os.path.isdir(_STATIC_DIR):
+    from fastapi.staticfiles import StaticFiles
+
+    app.mount("/", StaticFiles(directory=_STATIC_DIR, html=True), name="frontend")

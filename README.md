@@ -210,3 +210,41 @@ PlayPulse AI — App Review Intelligence & Promotional Reply Copilot/
 ```
 
 > **Note:** `backend/playpulse.db` is created at runtime and is excluded from version control. `frontend/dist/` is build output and is also excluded.
+
+---
+
+## 11. Deploy (GitHub + Live Link)
+
+The backend also serves the built dashboard (`frontend/dist`) from the same
+origin, so one web service gives you one live URL.
+
+1. **Push to GitHub**
+   - Create an empty repository on GitHub (e.g. `playpulse-ai`).
+   - From the project root:
+     ```
+     git remote add origin https://github.com/<username>/playpulse-ai.git
+     git push -u origin master
+     ```
+   - Secrets stay local: `backend/.env` is git-ignored; only `.env.example` ships.
+
+2. **Deploy the live link (Render, free tier)**
+   - On <https://render.com>, choose **New → Web Service** and connect the repo.
+   - Render reads `render.yaml` at the repo root automatically: runtime Python,
+     root directory `backend/`, build `pip install -r requirements.txt`,
+     start `uvicorn main:app --host 0.0.0.0 --port $PORT`.
+   - Add environment variable `GEMINI_API_KEY` (optional — without it the app
+     runs in deterministic heuristic mode). Set `CORS_ORIGINS` only if you host
+     the dashboard separately.
+   - Your live link: `https://playpulse-ai.onrender.com` (name-adjusted).
+
+3. **Notes for the deployed instance**
+   - `frontend/dist` is committed on purpose so the single service can serve the
+     dashboard. After changing frontend code, rebuild (`npm run build` inside
+     `frontend/`) and commit the updated `dist/` before pushing.
+   - SQLite is ephemeral on free hosting: ingested reviews live until the
+     service restarts. Use **Load Demo Dataset** or fetch any public package to
+     repopulate; all features (analysis, replies, RAG chat, alerts) work against
+     whatever is currently stored.
+   - Live Google Play fetching runs server-side from the host; if the host's
+     egress is blocked the app automatically falls back to the bundled demo
+     dataset and labels the source as `demo`.

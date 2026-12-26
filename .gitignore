@@ -19,8 +19,10 @@ backend/playpulse.db
 .env
 *.env
 
-# Frontend build output
-frontend/dist/
+# Frontend build output — TRACKED on purpose so a single backend service can
+# serve the dashboard from one deploy URL (see backend/main.py static mount).
+!frontend/dist/
+!frontend/dist/**
 frontend/node_modules/
 
 # Pytest
