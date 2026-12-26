@@ -1,0 +1,53 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Complete React/Vite frontend: all config files, all 8 components, centralized API client, and app routing. Depends on FEAT-001 (backend must exist for integration, but frontend build is independently verifiable). Components connect to the FastAPI backend at http://localhost:8000 via axios. Tailwind CSS black-and-white minimalist aesthetic throughout.",
+  "status": "completed",
+  "steps": [
+    "Create frontend/package.json with name 'playpulse-ai-frontend', scripts: {dev: 'vite', build: 'vite build', preview: 'vite preview'}, dependencies: {react: '^18.3', react-dom: '^18.3', axios: '^1.7', chart.js: '^4.4', react-chartjs-2: '^5.2'}, devDependencies: {vite: '^5.3', '@vitejs/plugin-react': '^4.3', tailwindcss: '^3.4', autoprefixer: '^10.4', postcss: '^8.4'}.",
+
+    "Create frontend/vite.config.js: import defineConfig from vite and react plugin. Set server.proxy: {'/api': {target: 'http://localhost:8000', changeOrigin: true}} so dev server proxies API calls. Export defineConfig({plugins:[react()], server:{proxy:{...}}}).",
+
+    "Create frontend/tailwind.config.js: content paths ['./index.html','./src/**/*.{js,jsx}']. Theme extend: add fontFamily sans with 'Inter' fallback. No custom colors — use default Tailwind black/white/gray palette exclusively for the engineering aesthetic.",
+
+    "Create frontend/postcss.config.js: plugins {tailwindcss: {}, autoprefixer: {}}.",
+
+    "Create frontend/index.html: standard Vite HTML shell. Title 'PlayPulse AI'. Link Google Fonts Inter. Mount div id='root'. Script src='/src/main.jsx' type='module'.",
+
+    "Create frontend/src/index.css: @tailwind base/components/utilities directives. Set body background to black (bg-black), text to white. Import Inter font.",
+
+    "Create frontend/src/main.jsx: ReactDOM.createRoot('#root').render(<App/>). No StrictMode wrapping needed.",
+
+    "Create frontend/src/api.js: axios instance with baseURL='http://localhost:8000'. Export named async functions: ingestApp(packageName, useDemo), getReviews(packageName, params), getStats(packageName), getAlerts(packageName), generateReply(reviewId, language, style), approveReply(reviewId), exportReplies(packageName), compareCompetitors(packageA, packageB), generateReleaseNotes(packageName), chatQuery(question, packageName). Each function maps to the corresponding backend endpoint.",
+
+    "Create frontend/src/components/Layout.jsx: top nav bar with app title 'PlayPulse AI' in bold white on black, subtitle '— App Review Intelligence & Promotional Reply Copilot' in gray-400. Nav links: Dashboard, Reply Copilot, Competitor, Release Notes, Ask Reviews. Render {children} below nav. Black background, white text throughout.",
+
+    "Create frontend/src/components/AlertBadge.jsx: accepts packageName prop. On mount calls getAlerts(packageName). If spike_detected shows a red badge '⚠ Alert: Rating spike or crash surge detected' with count details. If no spike shows a green dot 'All clear'. Auto-refreshes every 60 seconds.",
+
+    "Create frontend/src/components/IngestForm.jsx: form with two inputs — text input for package name (placeholder 'com.example.app') and a 'Use Demo Data' checkbox. Submit button 'Fetch Reviews'. On submit calls ingestApp(); shows loading spinner during fetch; on success shows 'Fetched N reviews (source: live/demo)'; on error shows error message. After success calls onIngested(packageName) prop callback.",
+
+    "Create frontend/src/components/ReviewDashboard.jsx: accepts packageName prop. Fetches stats and reviews. Top row: 4 stat cards (Total Reviews, Avg Rating, Spam Flagged, Alerts). Below: two Chart.js charts side-by-side — a Doughnut chart for sentiment breakdown (positive/neutral/negative in gray shades), a Bar chart for topic distribution. Below charts: a filterable table of reviews with columns Author, Rating (star display), Sentiment badge, Topic badge, Spam flag, Date, Text preview. Filter controls: sentiment dropdown, topic dropdown, spam toggle. Pagination controls. All charts use gray/white/black color scheme (no rainbow colors).",
+
+    "Create frontend/src/components/ReplyCopilot.jsx: accepts packageName prop. Lists reviews that have no approved reply yet. For each review shows: text, rating, sentiment. 'Generate Reply' button (calls generateReply()); shows language selector (English/Hindi/Marathi/Hinglish) and style selector (Support/Promotional). Once generated, shows draft reply text in an editable textarea. Three action buttons: 'Copy' (copies to clipboard with navigator.clipboard.writeText), 'Approve' (calls approveReply(), marks row green), 'Export All Approved' (calls exportReplies(), triggers JSON download). Prominent disclaimer text: '⚠ Replies are drafts only. You must manually post in Google Play Console — this app does not post automatically.'",
+
+    "Create frontend/src/components/CompetitorView.jsx: two package name inputs (App A, App B). 'Compare' button calls compareCompetitors(). Shows a side-by-side comparison table: Avg Rating, Sentiment breakdown, Top Topics, Review count. Below table shows AI-generated comparison summary text. All in black/white/gray.",
+
+    "Create frontend/src/components/ReleaseNotes.jsx: accepts packageName. 'Generate' button calls generateReleaseNotes(). Shows two output boxes: 'What's New (Play Store)' with the release_notes text and a Copy button. 'Social Media Draft' with social_draft text and a Copy button. Shows source_review_ids as footnote citations. Disclaimer: '[Draft — review before posting]'.",
+
+    "Create frontend/src/components/ChatBot.jsx: accepts packageName. Chat UI with scrollable message history, text input at bottom, Send button. On send calls chatQuery(question, packageName). Renders assistant response with citations list (each citation shows review id and snippet). If answer is the abstention message renders it in italic gray. User messages right-aligned white bubble; assistant messages left-aligned gray bubble.",
+
+    "Create frontend/src/App.jsx: useState for currentPackage and currentTab. Renders Layout. Inside Layout: always renders IngestForm at top (onIngested sets currentPackage). If currentPackage is set, renders AlertBadge(packageName). Tab navigation renders one of: ReviewDashboard, ReplyCopilot, CompetitorView, ReleaseNotes, ChatBot based on currentTab. All black background, white text."
+  ],
+  "acceptance_criteria": [
+    "cd frontend && npm install completes without error",
+    "cd frontend && npm run build exits 0 with no TypeScript/JSX errors",
+    "All 8 components are present in frontend/src/components/",
+    "ReplyCopilot contains the disclaimer text about manual posting and no code path calls a Play Store posting API",
+    "api.js exports all required functions and uses baseURL http://localhost:8000"
+  ],
+  "verification": [
+    "cd frontend && npm install && npm run build"
+  ],
+  "blocked_reason": null,
+  "findings": "Build exits 0. All 8 components created. Disclaimer text present in ReplyCopilot. CSS @import ordering issue in index.css fixed (moved @import before @tailwind directives). The workspace path contains & which prevents npm run build from working via cmd.exe; vite was invoked directly via `node node_modules/vite/bin/vite.js build` which exits 0 cleanly."
+}
