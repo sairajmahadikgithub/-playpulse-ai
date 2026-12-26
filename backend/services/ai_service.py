@@ -7,6 +7,7 @@ The '[Draft — review before posting]' disclaimer is appended to every output.
 """
 import logging
 import os
+import re
 
 logger = logging.getLogger(__name__)
 
@@ -20,16 +21,30 @@ class AIService:
     deterministic heuristic templates.
     """
 
+    _PREFERRED_MODELS = [
+        "gemini-3.5-flash-lite",
+        "gemini-flash-latest",
+        "gemini-2.0-flash",
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-1.5-flash",
+    ]
+
     def __init__(self):
         key = os.environ.get("GEMINI_API_KEY", "").strip()
         self.use_gemini = bool(key)
+        self._model = None
+        self._model_candidates: list[str] = []
         if self.use_gemini:
             try:
                 import google.generativeai as genai
 
                 genai.configure(api_key=key)
-                self._model = genai.GenerativeModel("gemini-1.5-flash")
-                logger.info("AIService: Gemini mode enabled.")
+                self._genai = genai
+                self._model_name = self._pick_model(genai)
+                self._model = genai.GenerativeModel(self._model_name)
+                self._model_candidates = [m for m in self._PREFERRED_MODELS]
+                logger.info("AIService: Gemini mode enabled (model=%s).", self._model_name)
             except Exception as exc:
                 logger.warning("Gemini init failed (%s). Using heuristic.", exc)
                 self.use_gemini = False
@@ -37,6 +52,51 @@ class AIService:
         else:
             self._model = None
             logger.info("AIService: No GEMINI_API_KEY — heuristic mode.")
+
+    def _pick_model(self, genai) -> str:
+        """Return the best generateContent-capable model this key can use."""
+        available: dict[str, object] = {}
+        try:
+            for m in genai.list_models():
+                methods = getattr(m, "supported_generation_methods", None) or []
+                if "generateContent" in methods:
+                    available[m.name.replace("models/", "")] = m
+        except Exception as exc:
+            logger.warning("Gemini list_models failed (%s). Using preferred order.", exc)
+        for name in self._PREFERRED_MODELS:
+            if name in available:
+                return name
+        for name in sorted(available):
+            if "flash" in name and "thinking" not in name:
+                return name
+        return self._PREFERRED_MODELS[-1]
+
+    def _complete(self, prompt: str) -> str:
+        """Run generate_content, advancing to another model on per-model failure."""
+        assert self._model is not None
+        try:
+            response = self._model.generate_content(prompt)
+            return response.text.strip()
+        except Exception as exc:
+            logger.warning("Gemini call failed on %s (%s).", self._model_name, exc)
+            suggested = re.search(r"models/([A-Za-z0-9.\-]+)", str(exc))
+            if suggested:
+                name = suggested.group(1)
+                if name not in self._model_candidates:
+                    self._model_candidates.insert(0, name)
+            while self._model_candidates:
+                nxt = self._model_candidates.pop(0)
+                if nxt == self._model_name:
+                    continue
+                try:
+                    self._model_name = nxt
+                    self._model = self._genai.GenerativeModel(nxt)
+                    response = self._model.generate_content(prompt)
+                    logger.info("Gemini recovered using model=%s.", nxt)
+                    return response.text.strip()
+                except Exception as exc2:
+                    logger.warning("Gemini retry on %s failed (%s).", nxt, exc2)
+            raise
 
     # ------------------------------------------------------------------
     # Reply generation
@@ -62,8 +122,7 @@ class AIService:
                     f"Review: \"{review_text}\"\n"
                     f"Keep the reply under 80 words."
                 )
-                response = self._model.generate_content(prompt)
-                text = response.text.strip()
+                text = self._complete(prompt)
                 return f"{text}\n\n{_DRAFT_DISCLAIMER}"
             except Exception as exc:
                 logger.warning("Gemini generate_reply failed (%s). Using heuristic.", exc)
@@ -125,8 +184,7 @@ class AIService:
                     "Be concise, feature-focused, and exciting.\n\n"
                     f"Reviews:\n{excerpts}"
                 )
-                response = self._model.generate_content(prompt)
-                text = response.text.strip()
+                text = self._complete(prompt)
                 return f"{text}\n\n{_DRAFT_DISCLAIMER}"
             except Exception as exc:
                 logger.warning("Gemini release_notes failed (%s). Using heuristic.", exc)
@@ -157,8 +215,7 @@ class AIService:
                     f"{excerpts}\n\n"
                     "Include 2-3 relevant emojis."
                 )
-                response = self._model.generate_content(prompt)
-                text = response.text.strip()
+                text = self._complete(prompt)
                 return f"{text}\n\n{_DRAFT_DISCLAIMER}"
             except Exception as exc:
                 logger.warning("Gemini social_draft failed (%s). Using heuristic.", exc)
@@ -189,8 +246,7 @@ class AIService:
                     f"App A ({pkg_a_stats.get('package', 'App A')}):\n{pkg_a_stats}\n\n"
                     f"App B ({pkg_b_stats.get('package', 'App B')}):\n{pkg_b_stats}"
                 )
-                response = self._model.generate_content(prompt)
-                text = response.text.strip()
+                text = self._complete(prompt)
                 return f"{text}\n\n{_DRAFT_DISCLAIMER}"
             except Exception as exc:
                 logger.warning("Gemini competitor_summary failed (%s). Using heuristic.", exc)
