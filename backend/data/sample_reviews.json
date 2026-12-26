@@ -1,0 +1,623 @@
+[
+  {
+    "id": "mock_001",
+    "app_package": "com.example.demo",
+    "author": "Alice Johnson",
+    "rating": 5,
+    "text": "This app is absolutely fantastic! The UI is clean and intuitive. I have been using it for 6 months and it never crashes. Highly recommend to everyone looking for a reliable tool.",
+    "date": "2024-01-15",
+    "language": "en"
+  },
+  {
+    "id": "mock_002",
+    "app_package": "com.example.demo",
+    "author": "Bob Smith",
+    "rating": 5,
+    "text": "Amazing app with great features. The performance is smooth and battery usage is very low. Customer support team responded within hours. Best app in this category.",
+    "date": "2024-01-16",
+    "language": "en"
+  },
+  {
+    "id": "mock_003",
+    "app_package": "com.example.demo",
+    "author": "Carol White",
+    "rating": 5,
+    "text": "Love this app! The design is beautiful and the layout makes navigation easy. Would love to see more features added in the future. Keep up the good work.",
+    "date": "2024-01-17",
+    "language": "en"
+  },
+  {
+    "id": "mock_004",
+    "app_package": "com.example.demo",
+    "author": "David Lee",
+    "rating": 5,
+    "text": "Five stars without hesitation. This app has transformed my daily workflow. The interface is sleek, the color scheme is easy on the eyes, and performance is top-notch. Absolutely love it.",
+    "date": "2024-01-18",
+    "language": "en"
+  },
+  {
+    "id": "mock_005",
+    "app_package": "com.example.demo",
+    "author": "Emma Brown",
+    "rating": 5,
+    "text": "Perfect app! Does everything I need and more. The team keeps adding new features regularly. No ads, no subscription traps. Just pure value. Recommended for everyone.",
+    "date": "2024-01-19",
+    "language": "en"
+  },
+  {
+    "id": "mock_006",
+    "app_package": "com.example.demo",
+    "author": "Frank Davis",
+    "rating": 5,
+    "text": "Outstanding experience from day one. The app never lags and I have never faced a crash. The UI is polished and very intuitive. Worth every penny, though it is free!",
+    "date": "2024-01-20",
+    "language": "en"
+  },
+  {
+    "id": "mock_007",
+    "app_package": "com.example.demo",
+    "author": "Grace Kim",
+    "rating": 5,
+    "text": "I wish I found this app earlier. It has all the features I was looking for. Please add a dark mode option and an option to export data. That would make it truly perfect.",
+    "date": "2024-01-21",
+    "language": "en"
+  },
+  {
+    "id": "mock_008",
+    "app_package": "com.example.demo",
+    "author": "Henry Martinez",
+    "rating": 5,
+    "text": "Excellent app! The customer support team is very helpful and responsive. Had an issue with login and they resolved it within minutes. This level of service is rare these days.",
+    "date": "2024-01-22",
+    "language": "en"
+  },
+  {
+    "id": "mock_009",
+    "app_package": "com.example.demo",
+    "author": "Irene Wilson",
+    "rating": 5,
+    "text": "Super fast and reliable. I use this app daily for work and it has never let me down. The recent update improved performance significantly. Great team behind this product.",
+    "date": "2024-01-23",
+    "language": "en"
+  },
+  {
+    "id": "mock_010",
+    "app_package": "com.example.demo",
+    "author": "James Taylor",
+    "rating": 5,
+    "text": "One of the best apps on the Play Store. Clean interface, zero ads, and constant improvements. The developers clearly listen to user feedback. Very impressed with version 3.0.",
+    "date": "2024-01-24",
+    "language": "en"
+  },
+  {
+    "id": "mock_011",
+    "app_package": "com.example.demo",
+    "author": "Karen Anderson",
+    "rating": 5,
+    "text": "This app solved a problem I have had for years. Simple to use, fast, and reliable. The notification feature is particularly useful. I have recommended this to all my friends.",
+    "date": "2024-01-25",
+    "language": "en"
+  },
+  {
+    "id": "mock_012",
+    "app_package": "com.example.demo",
+    "author": "Leo Thomas",
+    "rating": 5,
+    "text": "Fantastic app overall. The missing feature I was hoping for has now been added in the latest update. The team is very active. Five stars and will continue to recommend.",
+    "date": "2024-01-26",
+    "language": "en"
+  },
+  {
+    "id": "mock_013",
+    "app_package": "com.example.demo",
+    "author": "Mia Jackson",
+    "rating": 5,
+    "text": "Perfect in every way. No lag, no crashes, beautiful design and color palette. The subscription plan is very affordable too. I would pay triple the price for this quality.",
+    "date": "2024-01-27",
+    "language": "en"
+  },
+  {
+    "id": "mock_014",
+    "app_package": "com.example.demo",
+    "author": "Nathan Harris",
+    "rating": 5,
+    "text": "I am genuinely impressed. The app works flawlessly on my budget Android device. Memory and RAM usage is minimal. No battery drain. This is engineering done right.",
+    "date": "2024-01-28",
+    "language": "en"
+  },
+  {
+    "id": "mock_015",
+    "app_package": "com.example.demo",
+    "author": "Olivia Clark",
+    "rating": 5,
+    "text": "Five stars for the amazing support team. I contacted them about a missing feature and they added it in the next release. Truly user-centric development. Great app overall.",
+    "date": "2024-01-29",
+    "language": "en"
+  },
+  {
+    "id": "mock_016",
+    "app_package": "com.example.demo",
+    "author": "Paul Lewis",
+    "rating": 5,
+    "text": "Best app of the year for me. Super intuitive interface and color design. Would be great if there was an iPad version too. Regardless, the Android experience is flawless.",
+    "date": "2024-01-30",
+    "language": "en"
+  },
+  {
+    "id": "mock_017",
+    "app_package": "com.example.demo",
+    "author": "Quinn Robinson",
+    "rating": 5,
+    "text": "I have tried many similar apps and this one is by far the best. The layout is logical, support is excellent, and performance never degrades even with heavy use. Highly recommend.",
+    "date": "2024-01-31",
+    "language": "en"
+  },
+  {
+    "id": "mock_018",
+    "app_package": "com.example.demo",
+    "author": "Rachel Walker",
+    "rating": 5,
+    "text": "What a gem of an app! The developers really care about user experience. The app is fast, the UI is beautiful, and there are no intrusive ads. I am a fan for life.",
+    "date": "2024-02-01",
+    "language": "en"
+  },
+  {
+    "id": "mock_019",
+    "app_package": "com.example.demo",
+    "author": "Samuel Hall",
+    "rating": 5,
+    "text": "This app is a lifesaver. I need help with my work every day and this app provides exactly that. The option to export data is very useful. Customer support is top tier.",
+    "date": "2024-02-02",
+    "language": "en"
+  },
+  {
+    "id": "mock_020",
+    "app_package": "com.example.demo",
+    "author": "Tina Young",
+    "rating": 5,
+    "text": "Incredible app. Zero crashes in 8 months of daily use. The feature set is comprehensive and the team is constantly improving it. I would not use any other app for this purpose.",
+    "date": "2024-02-03",
+    "language": "en"
+  },
+  {
+    "id": "mock_021",
+    "app_package": "com.example.demo",
+    "author": "Uma Patel",
+    "rating": 4,
+    "text": "Very good app with a great interface. Performance is smooth most of the time. Occasionally there is slight lag when loading large files. Would love an option to customize the layout.",
+    "date": "2024-02-04",
+    "language": "en"
+  },
+  {
+    "id": "mock_022",
+    "app_package": "com.example.demo",
+    "author": "Victor Scott",
+    "rating": 4,
+    "text": "Really solid app. The design is clean and navigation is easy. Would be great if it had offline support as a missing feature. Otherwise it works perfectly. Good job team.",
+    "date": "2024-02-05",
+    "language": "en"
+  },
+  {
+    "id": "mock_023",
+    "app_package": "com.example.demo",
+    "author": "Wendy Adams",
+    "rating": 4,
+    "text": "Good app overall. I use it daily for personal tasks. The UI is intuitive and the color scheme is pleasant. Customer support was helpful when I had a question. Minor bugs occasionally.",
+    "date": "2024-02-06",
+    "language": "en"
+  },
+  {
+    "id": "mock_024",
+    "app_package": "com.example.demo",
+    "author": "Xavier Nelson",
+    "rating": 4,
+    "text": "Four stars because the app is quite good but has room for improvement. Performance is fine but I noticed some memory usage spikes. The UI is clean and I like the layout.",
+    "date": "2024-02-07",
+    "language": "en"
+  },
+  {
+    "id": "mock_025",
+    "app_package": "com.example.demo",
+    "author": "Yara Mitchell",
+    "rating": 4,
+    "text": "Pretty good app. Does what it promises. I would like to see a widget option added as a new feature. The subscription price is reasonable. Support team is responsive.",
+    "date": "2024-02-08",
+    "language": "en"
+  },
+  {
+    "id": "mock_026",
+    "app_package": "com.example.demo",
+    "author": "Zara Campbell",
+    "rating": 4,
+    "text": "Nice app with clean design. I encountered a small crash once but after the update it was fixed. The team is clearly working hard. Would be great to have more color themes.",
+    "date": "2024-02-09",
+    "language": "en"
+  },
+  {
+    "id": "mock_027",
+    "app_package": "com.example.demo",
+    "author": "Aaron Parker",
+    "rating": 4,
+    "text": "Very useful app. The interface is well thought out and the performance is consistent. I would love an option to sync with cloud storage. Otherwise excellent work by the team.",
+    "date": "2024-02-10",
+    "language": "en"
+  },
+  {
+    "id": "mock_028",
+    "app_package": "com.example.demo",
+    "author": "Bella Evans",
+    "rating": 4,
+    "text": "Good app but there are too many ads in the free tier. I understand the need for revenue but the ad frequency is disruptive. The core features are great though. Worth buying premium.",
+    "date": "2024-02-11",
+    "language": "en"
+  },
+  {
+    "id": "mock_029",
+    "app_package": "com.example.demo",
+    "author": "Chris Turner",
+    "rating": 4,
+    "text": "Solid app with reliable performance. No significant issues so far. The layout could be more compact. I wish the help section was more comprehensive. Good overall product.",
+    "date": "2024-02-12",
+    "language": "en"
+  },
+  {
+    "id": "mock_030",
+    "app_package": "com.example.demo",
+    "author": "Diana Phillips",
+    "rating": 4,
+    "text": "Four stars because I enjoy using this app every day. The design is beautiful and the team listens to feedback. The only issue is occasional battery drain during long sessions.",
+    "date": "2024-02-13",
+    "language": "en"
+  },
+  {
+    "id": "mock_031",
+    "app_package": "com.example.demo",
+    "author": "Ethan Carter",
+    "rating": 4,
+    "text": "Great app overall. I especially like the new feature added in the last update. Performance is fast and the UI is intuitive. Deducting one star for the lack of a dark mode option.",
+    "date": "2024-02-14",
+    "language": "en"
+  },
+  {
+    "id": "mock_032",
+    "app_package": "com.example.demo",
+    "author": "Fiona Morgan",
+    "rating": 4,
+    "text": "Really nice app. The color palette is pleasing and the interface does not feel cluttered. I would need an option to export my data for it to be a perfect five star.",
+    "date": "2024-02-15",
+    "language": "en"
+  },
+  {
+    "id": "mock_033",
+    "app_package": "com.example.demo",
+    "author": "George Reed",
+    "rating": 3,
+    "text": "The app is okay. It does the basic job but nothing special. Sometimes it feels slow and I have noticed it consumes more RAM than similar apps. Interface is average.",
+    "date": "2024-02-16",
+    "language": "en"
+  },
+  {
+    "id": "mock_034",
+    "app_package": "com.example.demo",
+    "author": "Hannah Bell",
+    "rating": 3,
+    "text": "Decent app but has bugs. The main feature works fine but I encountered crashes twice in a week. The UI is acceptable but not great. Hope the next update fixes these issues.",
+    "date": "2024-02-17",
+    "language": "en"
+  },
+  {
+    "id": "mock_035",
+    "app_package": "com.example.demo",
+    "author": "Ian Cooper",
+    "rating": 3,
+    "text": "Average app. The ads are too frequent and intrusive. I understand the need for monetization but the current frequency disrupts the user experience. Features are adequate.",
+    "date": "2024-02-18",
+    "language": "en"
+  },
+  {
+    "id": "mock_036",
+    "app_package": "com.example.demo",
+    "author": "Julia Bailey",
+    "rating": 3,
+    "text": "It is an okay app. Performance is fine on newer phones but lags on my older device. Customer support was slow to respond when I reported the issue. Features are decent.",
+    "date": "2024-02-19",
+    "language": "en"
+  },
+  {
+    "id": "mock_037",
+    "app_package": "com.example.demo",
+    "author": "Kevin Rivera",
+    "rating": 3,
+    "text": "Neither great nor terrible. The app crashes occasionally when I try to use the export feature. Would be great if the developers looked into this. Layout is okay.",
+    "date": "2024-02-20",
+    "language": "en"
+  },
+  {
+    "id": "mock_038",
+    "app_package": "com.example.demo",
+    "author": "Laura Cox",
+    "rating": 3,
+    "text": "Mediocre app. The design looks outdated compared to competitors. Performance is acceptable but I wish there was an option to customize the interface more. Support is slow.",
+    "date": "2024-02-21",
+    "language": "en"
+  },
+  {
+    "id": "mock_039",
+    "app_package": "com.example.demo",
+    "author": "Mike Ward",
+    "rating": 3,
+    "text": "It is an average experience. The app works for basic tasks but I need more advanced features. Please add better export options and a missing feature around batch processing.",
+    "date": "2024-02-22",
+    "language": "en"
+  },
+  {
+    "id": "mock_040",
+    "app_package": "com.example.demo",
+    "author": "Nina Torres",
+    "rating": 3,
+    "text": "Three stars because the app has potential but needs work. Battery drain is noticeable during heavy usage. The price for premium feels high. Waiting for improvements before upgrading.",
+    "date": "2024-02-23",
+    "language": "en"
+  },
+  {
+    "id": "mock_041",
+    "app_package": "com.example.demo",
+    "author": "Oscar Peterson",
+    "rating": 2,
+    "text": "Very disappointed. The app keeps crashing whenever I open the settings menu. I have reinstalled it three times and the problem persists. Customer support has not responded yet.",
+    "date": "2024-02-24",
+    "language": "en"
+  },
+  {
+    "id": "mock_042",
+    "app_package": "com.example.demo",
+    "author": "Patricia Gray",
+    "rating": 2,
+    "text": "Not happy with this app. It freezes frequently and the battery drain is severe. The UI feels cluttered and navigation is confusing. The subscription price is not justified.",
+    "date": "2024-02-25",
+    "language": "en"
+  },
+  {
+    "id": "mock_043",
+    "app_package": "com.example.demo",
+    "author": "Quentin James",
+    "rating": 2,
+    "text": "This app is frustrating. It crashes almost daily and forces me to restart my phone. The developer has not pushed a fix despite multiple reports. Very poor experience.",
+    "date": "2024-02-26",
+    "language": "en"
+  },
+  {
+    "id": "mock_044",
+    "app_package": "com.example.demo",
+    "author": "Rebecca Hughes",
+    "rating": 2,
+    "text": "Terrible experience with ads. Every 30 seconds there is a full-screen advertisement. The app itself is functional but the ad frequency makes it unusable. Reverting to the competitor.",
+    "date": "2024-02-27",
+    "language": "en"
+  },
+  {
+    "id": "mock_045",
+    "app_package": "com.example.demo",
+    "author": "Steven Price",
+    "rating": 2,
+    "text": "Very slow app. It lags on my mid-range device constantly. Memory usage is through the roof. I have tried clearing cache but the performance issue persists. Not recommended.",
+    "date": "2024-02-28",
+    "language": "en"
+  },
+  {
+    "id": "mock_046",
+    "app_package": "com.example.demo",
+    "author": "Tracy Sanders",
+    "rating": 2,
+    "text": "Disappointing app. Force close happens almost every time I try to use the main feature. The design is not bad but functionality is broken. The team needs to fix this urgently.",
+    "date": "2024-03-01",
+    "language": "en"
+  },
+  {
+    "id": "mock_047",
+    "app_package": "com.example.demo",
+    "author": "Ursula Bennett",
+    "rating": 2,
+    "text": "Two stars because the app crashes on startup half the time. This is a black screen issue that many users report in the reviews. No fix has been released in two months.",
+    "date": "2024-03-02",
+    "language": "en"
+  },
+  {
+    "id": "mock_048",
+    "app_package": "com.example.demo",
+    "author": "Vincent Wood",
+    "rating": 2,
+    "text": "Not worth the subscription money. The features promised in the description are either missing or broken. Customer support acknowledged my ticket but no resolution was provided.",
+    "date": "2024-03-03",
+    "language": "en"
+  },
+  {
+    "id": "mock_049",
+    "app_package": "com.example.demo",
+    "author": "Wendy Coleman",
+    "rating": 2,
+    "text": "Very buggy app. The crash frequency has increased with the latest update. I wish I could rate zero stars. The developer should focus on stability before adding new features.",
+    "date": "2024-03-04",
+    "language": "en"
+  },
+  {
+    "id": "mock_050",
+    "app_package": "com.example.demo",
+    "author": "Xander Myers",
+    "rating": 2,
+    "text": "Broken app. Force close every 5 minutes is not acceptable. I contacted customer support three times and no one has helped. The UI is nice but everything else is a disaster.",
+    "date": "2024-03-05",
+    "language": "en"
+  },
+  {
+    "id": "mock_051",
+    "app_package": "com.example.demo",
+    "author": "Yolanda Ford",
+    "rating": 1,
+    "text": "Absolutely terrible. This app ruined my day. It deleted all my data after a crash and the black screen appeared every time I restarted. Zero support from the development team.",
+    "date": "2024-03-06",
+    "language": "en"
+  },
+  {
+    "id": "mock_052",
+    "app_package": "com.example.demo",
+    "author": "Zachary Hamilton",
+    "rating": 1,
+    "text": "Worst app ever. Constant crashing and not opening at all after the last update. Uninstalling immediately. The developer should be ashamed to charge money for this broken product.",
+    "date": "2024-03-07",
+    "language": "en"
+  },
+  {
+    "id": "mock_053",
+    "app_package": "com.example.demo",
+    "author": "Amy Brooks",
+    "rating": 1,
+    "text": "One star. App force closes immediately on launch. I have tried uninstalling, clearing cache, and restarting. Nothing works. The black screen persists. Terrible product.",
+    "date": "2024-03-08",
+    "language": "en"
+  },
+  {
+    "id": "mock_054",
+    "app_package": "com.example.demo",
+    "author": "Brian Kelly",
+    "rating": 1,
+    "text": "Do not download this app. It is a scam. They charge a subscription and then lock all features behind another paywall. Very deceptive pricing and purchase practices.",
+    "date": "2024-03-09",
+    "language": "en"
+  },
+  {
+    "id": "mock_055",
+    "app_package": "com.example.demo",
+    "author": "Catherine Ross",
+    "rating": 1,
+    "text": "Complete disaster. The app crashes on every single action. Memory and RAM usage causes my phone to slow to a crawl. I want a refund. This is unacceptable for a paid app.",
+    "date": "2024-03-10",
+    "language": "en"
+  },
+  {
+    "id": "mock_056",
+    "app_package": "com.example.demo",
+    "author": "Deepak Sharma",
+    "rating": 4,
+    "text": "यह ऐप बहुत अच्छा है। इसका इंटरफ़ेस बहुत सुंदर है और performance भी बढ़िया है। मुझे यह ऐप बहुत पसंद आया। डेवलपर टीम को धन्यवाद।",
+    "date": "2024-03-11",
+    "language": "hi"
+  },
+  {
+    "id": "mock_057",
+    "app_package": "com.example.demo",
+    "author": "Priya Verma",
+    "rating": 2,
+    "text": "यह ऐप बहुत slow है और बार बार crash होता है। मैंने customer support से contact किया लेकिन कोई जवाब नहीं मिला। बहुत निराशाजनक अनुभव है।",
+    "date": "2024-03-12",
+    "language": "hi"
+  },
+  {
+    "id": "mock_058",
+    "app_package": "com.example.demo",
+    "author": "Suresh Nair",
+    "rating": 5,
+    "text": "हा ऍप खूप चांगला आहे. त्याची रचना सुंदर आहे आणि कार्यप्रदर्शन उत्कृष्ट आहे. मला हे ऍप खूप आवडले. सर्वांनी वापरावे.",
+    "date": "2024-03-13",
+    "language": "mr"
+  },
+  {
+    "id": "mock_059",
+    "app_package": "com.example.demo",
+    "author": "Anita Kulkarni",
+    "rating": 3,
+    "text": "हे ऍप ठीक आहे पण यात काही बग आहेत. कधी कधी हे बंद पडते. developer team ने याच्यावर काम करावे अशी विनंती आहे.",
+    "date": "2024-03-14",
+    "language": "mr"
+  },
+  {
+    "id": "mock_060",
+    "app_package": "com.example.demo",
+    "author": "Rahul Gupta",
+    "rating": 5,
+    "text": "Yaar yeh app bahut mast hai! Interface ekdum clean hai aur performance bhi zabardast. Mujhe bilkul pasand aaya. Acha kaam kiya developers ne. Recommend karunga sabko.",
+    "date": "2024-03-15",
+    "language": "hinglish"
+  },
+  {
+    "id": "mock_061",
+    "app_package": "com.example.demo",
+    "author": "Neha Singh",
+    "rating": 1,
+    "text": "Nahi chalega yeh app. Bahut slow hai aur crash bhi hota hai. Customer service ne koi help nahi ki. Bilkul bekaar app hai. Uninstall kar diya.",
+    "date": "2024-03-16",
+    "language": "hinglish"
+  },
+  {
+    "id": "mock_062",
+    "app_package": "com.example.demo",
+    "author": "Vikram Das",
+    "rating": 4,
+    "text": "Bhai yeh app acha hai. UI ekdum badhiya design kiya hai. Thoda lag karta hai kabhi kabhi but overall mast experience raha. Nahi koi badi problem abhi tak.",
+    "date": "2024-03-17",
+    "language": "hinglish"
+  },
+  {
+    "id": "mock_063",
+    "app_package": "com.example.demo",
+    "author": "Meena Joshi",
+    "rating": 5,
+    "text": "मला हे ऍप खूप आवडते. हे खूप उपयुक्त आहे आणि वापरायला सोपे आहे. interface सुंदर आहे. Developer team चे आभार.",
+    "date": "2024-03-18",
+    "language": "mr"
+  },
+  {
+    "id": "mock_064",
+    "app_package": "com.example.demo",
+    "author": "Ravi Kumar",
+    "rating": 3,
+    "text": "यह ऐप ठीक है। इसमें कुछ और features होने चाहिए थे। Performance में सुधार की जरूरत है। उम्मीद है अगले update में बेहतर होगा।",
+    "date": "2024-03-19",
+    "language": "hi"
+  },
+  {
+    "id": "mock_spam_001",
+    "app_package": "com.example.demo",
+    "author": "Spam User 1",
+    "rating": 5,
+    "text": "good",
+    "date": "2024-03-20",
+    "language": "en"
+  },
+  {
+    "id": "mock_spam_002",
+    "app_package": "com.example.demo",
+    "author": "Spam User 2",
+    "rating": 1,
+    "text": "bad app",
+    "date": "2024-03-21",
+    "language": "en"
+  },
+  {
+    "id": "mock_spam_003",
+    "app_package": "com.example.demo",
+    "author": "Spam User 3",
+    "rating": 5,
+    "text": "niceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "date": "2024-03-22",
+    "language": "en"
+  },
+  {
+    "id": "mock_spam_004",
+    "app_package": "com.example.demo",
+    "author": "Spam User 4",
+    "rating": 5,
+    "text": "ok ok",
+    "date": "2024-03-23",
+    "language": "en"
+  },
+  {
+    "id": "mock_spam_005",
+    "app_package": "com.example.demo",
+    "author": "Spam User 5",
+    "rating": 1,
+    "text": "!!!!!!!!!",
+    "date": "2024-03-24",
+    "language": "en"
+  }
+]
