@@ -1,0 +1,22 @@
+{
+  "id": "FEAT-003",
+  "type": "docs",
+  "description": "Root-level documentation and environment files: README.md with full setup instructions for Windows/VS Code, root .env.example, and verification that the full project is runnable end-to-end. Independent of FEAT-001 and FEAT-002 in content but should be authored last so it accurately reflects the finished project.",
+  "status": "completed",
+  "steps": [
+    "Create .env.example at the workspace root (not inside backend/): GEMINI_API_KEY=your_gemini_api_key_here and APP_ENV=development. This is the user-facing template.",
+
+    "Create README.md at workspace root. Sections: 1) Project Overview — one paragraph describing PlayPulse AI and the compliance rule (read-only public data, human-in-the-loop replies). 2) Tech Stack — bullet list matching the spec. 3) Prerequisites — Python 3.10+, Node.js 18+, pip, npm. 4) Setup (Windows / VS Code) — step-by-step: a) Clone/open folder in VS Code. b) Copy .env.example to backend/.env and fill GEMINI_API_KEY (optional — app works without it). c) Backend setup: cd backend, python -m venv venv, .\\venv\\Scripts\\activate, pip install -r requirements.txt. d) Frontend setup: cd frontend, npm install. 5) Running — Backend: uvicorn main:app --reload --port 8000 (from backend/ with venv active). Frontend: npm run dev (from frontend/). Open http://localhost:5173. 6) Demo Mode — check 'Use Demo Data' checkbox in the UI or POST /api/ingest/ with use_demo:true — works fully offline. 7) Running Tests — cd backend && python -m pytest tests/ -v. 8) API Reference — table of all endpoints (method, path, description). 9) Compliance Notice — bold section: 'This application does NOT post reviews, ratings, or replies to Google Play Store. All generated text is a draft for human review. You must manually copy and paste replies in Google Play Console.' 10) Folder Structure — the tree from the spec."
+  ],
+  "acceptance_criteria": [
+    "README.md exists at workspace root and contains all 10 sections listed in steps",
+    ".env.example exists at workspace root",
+    "README Compliance Notice section is present and accurate",
+    "Setup instructions are complete enough to follow on a fresh Windows machine"
+  ],
+  "verification": [
+    "Confirm README.md and .env.example exist: Get-ChildItem -Path . -Filter '*.md' and Get-ChildItem -Path . -Filter '.env.example'"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
