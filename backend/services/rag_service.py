@@ -24,15 +24,17 @@ _MIN_SIMILARITY = 0.15
 
 
 class RAGService:
-    """In-memory TF-IDF index over review texts."""
+    """In-memory TF-IDF index over review texts (scoped per package)."""
 
     def __init__(self):
         self._vectorizer: TfidfVectorizer | None = None
         self._matrix = None  # sparse matrix
         self._reviews: list[dict] = []
+        self._indexed_package: str | None = None
 
-    def index_reviews(self, reviews: list[dict]) -> None:
+    def index_reviews(self, reviews: list[dict], package_name: str | None = None) -> None:
         """Build (or rebuild) the TF-IDF index from a list of review dicts."""
+        self._indexed_package = package_name
         if not reviews:
             self._vectorizer = None
             self._matrix = None
@@ -93,19 +95,25 @@ class RAGService:
 _rag_service = RAGService()
 
 
-def rebuild_index(reviews: list[dict]) -> None:
+def rebuild_index(reviews: list[dict], package_name: str | None = None) -> None:
     """Rebuild the global TF-IDF index from the given reviews."""
-    _rag_service.index_reviews(reviews)
+    _rag_service.index_reviews(reviews, package_name=package_name)
 
 
 def query_index(question: str, package_name: str, db_session) -> dict:
     """
-    Query the global index. If the index is empty (no reviews loaded yet),
-    load all reviews for the package from the DB then query.
+    Query the package-scoped index. The index is (re)built from the DB rows
+    for the requested package whenever it is empty or currently scoped to a
+    different package, so answers and citations always match the package
+    being asked about.
     """
     from models import Review  # local import to avoid circular deps
 
-    if not _rag_service._reviews:
+    needs_rebuild = (
+        not _rag_service._reviews
+        or _rag_service._indexed_package != package_name
+    )
+    if needs_rebuild:
         rows = db_session.query(Review).filter(
             Review.app_package == package_name
         ).all()
@@ -118,6 +126,6 @@ def query_index(question: str, package_name: str, db_session) -> dict:
             }
             for r in rows
         ]
-        _rag_service.index_reviews(reviews)
+        _rag_service.index_reviews(reviews, package_name=package_name)
 
     return _rag_service.query(question)

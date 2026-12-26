@@ -7,9 +7,9 @@ const STYLES = ['Support', 'Promotional'];
 function ReviewReplyRow({ review, packageName }) {
   const [language, setLanguage] = useState('English');
   const [style, setStyle] = useState('Support');
-  const [draft, setDraft] = useState('');
+  const [draft, setDraft] = useState(review.reply_text || '');
   const [generating, setGenerating] = useState(false);
-  const [approved, setApproved] = useState(false);
+  const [approved, setApproved] = useState(review.reply_status === 'approved');
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState(null);
 
@@ -18,7 +18,7 @@ function ReviewReplyRow({ review, packageName }) {
     setError(null);
     try {
       const data = await generateReply(review.id, language, style);
-      setDraft(data.reply ?? data.draft ?? '');
+      setDraft(data.reply_text ?? data.reply ?? data.draft ?? '');
     } catch (err) {
       setError(err?.response?.data?.detail || 'Failed to generate reply.');
     } finally {
@@ -136,7 +136,8 @@ export default function ReplyCopilot({ packageName }) {
     try {
       const data = await getReviews(packageName, { page_size: 20 });
       const list = data.reviews ?? data ?? [];
-      setReviews(list.filter((r) => !r.reply_approved));
+      // Hide reviews whose reply has already been approved; keep drafts editable
+      setReviews(list.filter((r) => r.reply_status !== 'approved'));
     } catch {
       // backend may not be running
     } finally {

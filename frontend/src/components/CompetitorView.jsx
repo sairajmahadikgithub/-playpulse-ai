@@ -13,8 +13,8 @@ function SentimentBar({ breakdown }) {
   );
 }
 
-export default function CompetitorView() {
-  const [pkgA, setPkgA] = useState('');
+export default function CompetitorView({ packageName }) {
+  const [pkgA, setPkgA] = useState(packageName || '');
   const [pkgB, setPkgB] = useState('');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);

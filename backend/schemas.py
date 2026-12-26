@@ -64,8 +64,19 @@ class ChatResponse(BaseModel):
     citations: list[dict]
 
 
+class ReviewsPage(BaseModel):
+    """Paginated reviews payload used by the frontend /api/reviews endpoint."""
+    reviews: list[ReviewOut]
+    total: int
+    page: int
+    page_size: int
+
+
 class AlertStatus(BaseModel):
     package_name: str
     spike_detected: bool
     one_two_star_count: int
     crash_mentions: int
+    # Frontend-friendly aliases (kept optional so both shapes stay valid)
+    low_star_count: Optional[int] = None
+    crash_count: Optional[int] = None

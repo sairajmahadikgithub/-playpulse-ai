@@ -1,28 +1,40 @@
 """
 chatbot.py — 'Ask Your Reviews' RAG chatbot endpoint.
+
+Exposes POST /api/chat/query (frontend) and POST /api/chat/ (compat/tests).
+Both resolve the package through normalize_package().
 """
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from database import get_db
 from schemas import ChatRequest, ChatResponse
+from services.package_utils import normalize_package
 from services.rag_service import query_index
 
 router = APIRouter(prefix="/api/chat", tags=["chatbot"])
 
 
-@router.post("/", response_model=ChatResponse)
-def chat(request: ChatRequest, db: Session = Depends(get_db)):
-    """
-    Answer a natural-language question grounded in stored reviews.
-    Returns cited review snippets; abstains if evidence is insufficient.
-    """
+def _answer(request: ChatRequest, db: Session) -> ChatResponse:
+    """Shared handler: grounded answer with citations, abstains if thin."""
     result = query_index(
         question=request.question,
-        package_name=request.package_name,
+        package_name=normalize_package(request.package_name),
         db_session=db,
     )
     return ChatResponse(
         answer=result["answer"],
         citations=result["citations"],
     )
+
+
+@router.post("/query", response_model=ChatResponse)
+def chat(request: ChatRequest, db: Session = Depends(get_db)):
+    """Answer a natural-language question grounded in stored reviews."""
+    return _answer(request, db)
+
+
+@router.post("/", response_model=ChatResponse)
+def chat_compat(request: ChatRequest, db: Session = Depends(get_db)):
+    """Trailing-slash variant kept for existing clients/tests."""
+    return _answer(request, db)

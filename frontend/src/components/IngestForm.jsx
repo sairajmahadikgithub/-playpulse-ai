@@ -1,6 +1,35 @@
 import React, { useState } from 'react';
 import { ingestApp } from '../api.js';
 
+const DEMO_PACKAGE = 'com.demo.playpulse';
+
+const INVALID_INPUT_MSG =
+  'Enter a Play Store package name like com.whatsapp, or use Load Demo Dataset';
+
+/**
+ * Extract a package name from raw input (Play Store URL -> ?id= param),
+ * or validate a plain package name. Returns { pkg } or { error }.
+ */
+function resolvePackageInput(raw) {
+  const text = (raw || '').trim();
+  if (!text) return { error: INVALID_INPUT_MSG };
+
+  // Play Store URL: take the ?id= package parameter
+  const idMatch = text.match(/[?&]id=([A-Za-z0-9_.]+)/);
+  if (idMatch) return { pkg: idMatch[1] };
+
+  // Any other URL / command-like text is not a usable package name
+  if (text.includes('://') || /[\s'"\\]/.test(text)) {
+    return { error: INVALID_INPUT_MSG };
+  }
+
+  if (!/^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$/.test(text)) {
+    return { error: INVALID_INPUT_MSG };
+  }
+
+  return { pkg: text };
+}
+
 export default function IngestForm({ onIngested }) {
   const [packageName, setPackageName] = useState('');
   const [useDemo, setUseDemo] = useState(false);
@@ -10,18 +39,25 @@ export default function IngestForm({ onIngested }) {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    const target = useDemo ? 'com.demo.app' : packageName.trim();
-    if (!target) {
-      setError('Enter a package name or enable demo mode.');
+    setError(null);
+
+    // Demo mode always targets the bundled demo dataset package
+    const resolved = useDemo ? { pkg: DEMO_PACKAGE } : resolvePackageInput(packageName);
+    if (resolved.error) {
+      setError(resolved.error);
+      setResult(null);
       return;
     }
+
     setLoading(true);
     setResult(null);
-    setError(null);
     try {
-      const data = await ingestApp(target, useDemo);
+      const data = await ingestApp(resolved.pkg, useDemo);
       setResult(data);
-      onIngested && onIngested(target);
+      // Always propagate the CANONICAL package returned by the backend —
+      // never the raw input text (which may be a full Play Store URL).
+      const canonical = data.package_name || data.package || resolved.pkg;
+      onIngested && onIngested(canonical);
     } catch (err) {
       const msg =
         err?.response?.data?.detail || err?.message || 'Failed to fetch reviews.';
@@ -39,7 +75,7 @@ export default function IngestForm({ onIngested }) {
           <input
             type="text"
             className="flex-1 bg-black border border-gray-700 rounded px-3 py-2 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-gray-400 disabled:opacity-50"
-            placeholder="com.example.app"
+            placeholder="com.example.app or Play Store URL"
             value={packageName}
             onChange={(e) => setPackageName(e.target.value)}
             disabled={useDemo || loading}
@@ -55,7 +91,7 @@ export default function IngestForm({ onIngested }) {
                 setError(null);
               }}
             />
-            Use Demo Data
+            Load Demo Dataset
           </label>
           <button
             type="submit"
@@ -94,8 +130,8 @@ export default function IngestForm({ onIngested }) {
 
         {result && (
           <div className="text-green-400 text-sm">
-            ✓ Fetched {result.count ?? result.reviews_fetched ?? '?'} reviews (source:{' '}
-            {result.source ?? 'unknown'})
+            ✓ Ingested {result.stored ?? result.count ?? result.fetched ?? '?'} reviews
+            for {result.package_name ?? result.package ?? '?'} (source: {result.source ?? 'unknown'})
           </div>
         )}
 

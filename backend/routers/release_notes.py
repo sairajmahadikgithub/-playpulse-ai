@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from database import get_db
 from models import Review
 from services.ai_service import AIService
+from services.package_utils import normalize_package
 
 router = APIRouter(prefix="/api/release-notes", tags=["release_notes"])
 
@@ -32,10 +33,11 @@ def generate_release_notes(
 
     All output is DRAFT ONLY — human must post manually.
     """
+    package = normalize_package(request.package_name)
     positive_reviews = (
         db.query(Review)
         .filter(
-            Review.app_package == request.package_name,
+            Review.app_package == package,
             Review.sentiment == "positive",
             Review.is_spam == False,  # noqa: E712
         )
@@ -51,7 +53,7 @@ def generate_release_notes(
     social_draft = _ai.generate_social_draft(texts)
 
     return {
-        "package_name": request.package_name,
+        "package_name": package,
         "release_notes": release_notes,
         "social_draft": social_draft,
         "source_review_ids": source_ids,

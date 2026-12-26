@@ -1,7 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { chatQuery } from '../api.js';
 
-const ABSTAIN_PHRASE = 'insufficient evidence';
+const ABSTAIN_PHRASES = ['insufficient evidence', 'not enough review evidence'];
+
+const isAbstentionText = (text) =>
+  typeof text === 'string' &&
+  ABSTAIN_PHRASES.some((p) => text.toLowerCase().includes(p));
 
 export default function ChatBot({ packageName }) {
   const [messages, setMessages] = useState([
@@ -57,8 +61,7 @@ export default function ChatBot({ packageName }) {
     }
   }
 
-  const isAbstention = (text) =>
-    typeof text === 'string' && text.toLowerCase().includes(ABSTAIN_PHRASE);
+  const isAbstention = (text) => isAbstentionText(text);
 
   return (
     <div className="space-y-4">

@@ -50,7 +50,8 @@ export default function AlertBadge({ packageName }) {
         <span>⚠ Alert: Rating spike or crash surge detected</span>
         {alertData.low_star_count != null && (
           <span className="text-red-300">
-            ({alertData.low_star_count} low-star · {alertData.crash_count ?? 0} crash mentions)
+            ({alertData.low_star_count} low-star ·{' '}
+            {alertData.crash_count ?? alertData.crash_mentions ?? 0} crash mentions)
           </span>
         )}
       </div>

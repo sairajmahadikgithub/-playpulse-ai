@@ -6,6 +6,8 @@ import json
 import logging
 from pathlib import Path
 
+from services.package_utils import normalize_package
+
 logger = logging.getLogger(__name__)
 
 # Location of the bundled mock dataset
@@ -28,11 +30,18 @@ def _normalize(raw: dict, package_name: str) -> dict:
 class ScrapeService:
     """Fetches public app reviews; falls back to mock data on any error."""
 
+    last_source = "live"  # updated per fetch: "live" or "demo"
+
     def fetch_reviews(self, package_name: str, count: int = 200) -> list[dict]:
         """
         Attempt live scrape; on any exception load the sample dataset instead.
+
+        The incoming package string is canonicalized first (Play Store URLs are
+        reduced to their ?id= package) so the scraper always receives a valid
+        app id — a raw URL makes google_play_scraper fail with HTTP 400.
         Returns a deduplicated list of normalized review dicts.
         """
+        package_name = normalize_package(package_name)
         reviews_raw: list[dict] = []
         source = "live"
 
@@ -55,6 +64,9 @@ class ScrapeService:
             )
             source = "demo"
             reviews_raw = self._load_sample()
+
+        # Record the effective source ("live" or "demo") for callers
+        self.last_source = source
 
         # Normalize
         normalized = [_normalize(r, package_name) for r in reviews_raw]

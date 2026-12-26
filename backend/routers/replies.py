@@ -18,6 +18,7 @@ from database import get_db
 from models import Review
 from schemas import ReplyOut, ReplyRequest
 from services.ai_service import AIService
+from services.package_utils import normalize_package
 
 router = APIRouter(prefix="/api/replies", tags=["replies"])
 
@@ -53,6 +54,7 @@ def generate_reply(request: ReplyRequest, db: Session = Depends(get_db)):
 
 
 @router.post("/approve/{review_id}")
+@router.post("/{review_id}/approve")
 def approve_reply(review_id: str, db: Session = Depends(get_db)):
     """
     Mark a reply as approved. The reply is still DRAFT ONLY —
@@ -71,15 +73,26 @@ def approve_reply(review_id: str, db: Session = Depends(get_db)):
 
 @router.get("/export/{package_name}")
 def export_replies(package_name: str, db: Session = Depends(get_db)):
+    return _export_replies(package_name, db)
+
+
+@router.get("/export")
+def export_replies_query(package_name: str, db: Session = Depends(get_db)):
+    """Query-param variant used by the frontend (?package_name=...)."""
+    return _export_replies(package_name, db)
+
+
+def _export_replies(package_name: str, db: Session):
     """
     Export all approved replies as JSON (with CSV header comment).
     Returns all reviews that have an approved reply for the package.
     These are DRAFT ONLY — post manually in Play Console.
     """
+    package = normalize_package(package_name)
     reviews = (
         db.query(Review)
         .filter(
-            Review.app_package == package_name,
+            Review.app_package == package,
             Review.reply_status == "approved",
         )
         .all()
@@ -100,7 +113,7 @@ def export_replies(package_name: str, db: Session = Depends(get_db)):
 
     return JSONResponse(
         content={
-            "package_name": package_name,
+            "package_name": package,
             "export_note": "DRAFT ONLY — human must post manually in Play Console",
             "count": len(rows),
             "replies": rows,

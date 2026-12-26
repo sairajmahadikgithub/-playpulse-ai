@@ -67,8 +67,9 @@ export default function ReviewDashboard({ packageName }) {
       setStats(statsData);
       setReviews(reviewsData.reviews ?? reviewsData ?? []);
       setTotal(reviewsData.total ?? (reviewsData.reviews ?? reviewsData ?? []).length);
-    } catch {
-      // silently fail — backend may not be running in demo
+    } catch (err) {
+      // surface the failure so the UI does not silently show stale dashes
+      console.error('Dashboard fetch failed:', err?.response?.status ?? err);
     } finally {
       setLoading(false);
     }
@@ -83,9 +84,9 @@ export default function ReviewDashboard({ packageName }) {
     datasets: [
       {
         data: [
-          stats?.sentiment_breakdown?.positive ?? 0,
-          stats?.sentiment_breakdown?.neutral ?? 0,
-          stats?.sentiment_breakdown?.negative ?? 0,
+          (stats?.sentiment_breakdown ?? stats?.by_sentiment)?.positive ?? 0,
+          (stats?.sentiment_breakdown ?? stats?.by_sentiment)?.neutral ?? 0,
+          (stats?.sentiment_breakdown ?? stats?.by_sentiment)?.negative ?? 0,
         ],
         backgroundColor: ['#d1d5db', '#6b7280', '#374151'],
         borderColor: '#111827',
@@ -95,7 +96,8 @@ export default function ReviewDashboard({ packageName }) {
   };
 
   const topicLabels = TOPICS;
-  const topicCounts = topicLabels.map((t) => stats?.topic_breakdown?.[t] ?? 0);
+  const topicSource = stats?.topic_breakdown ?? stats?.by_topic ?? {};
+  const topicCounts = topicLabels.map((t) => topicSource?.[t] ?? 0);
 
   const topicChartData = {
     labels: topicLabels.map((t) => t.replace('_', ' ')),
@@ -128,10 +130,24 @@ export default function ReviewDashboard({ packageName }) {
       {/* Stat cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
-          { label: 'Total Reviews', value: stats?.total_reviews ?? '—' },
-          { label: 'Avg Rating', value: stats?.avg_rating ? stats.avg_rating.toFixed(2) : '—' },
-          { label: 'Spam Flagged', value: stats?.spam_count ?? '—' },
-          { label: 'Alerts', value: stats?.alert_count ?? '—' },
+          {
+            label: 'Total Reviews',
+            value: stats?.total_reviews ?? stats?.total ?? '—',
+          },
+          {
+            label: 'Avg Rating',
+            value: stats?.avg_rating ? stats.avg_rating.toFixed(2) : stats?.total ? '0.00' : '—',
+          },
+          { label: 'Spam Flagged', value: stats?.spam_count ?? (stats?.total ? 0 : '—') },
+          {
+            label: 'Alerts',
+            value:
+              stats?.alert_count != null
+                ? stats.alert_count
+                : stats?.alert?.spike_detected != null
+                ? stats.alert.spike_detected ? 1 : 0
+                : '—',
+          },
         ].map((card) => (
           <div key={card.label} className="border border-gray-800 rounded-lg p-4 bg-gray-950">
             <div className="text-2xl font-bold text-white">{card.value}</div>

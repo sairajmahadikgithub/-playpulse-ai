@@ -92,8 +92,9 @@ export async function exportReplies(packageName) {
  * @param {string} packageB
  */
 export async function compareCompetitors(packageA, packageB) {
-  const { data } = await api.get('/api/competitor/compare', {
-    params: { package_a: packageA, package_b: packageB },
+  const { data } = await api.post('/api/competitor/compare', {
+    package_a: packageA,
+    package_b: packageB,
   });
   return data;
 }
@@ -119,6 +120,14 @@ export async function chatQuery(question, packageName) {
     question,
     package_name: packageName,
   });
+  return data;
+}
+
+/**
+ * List every package that has been ingested.
+ */
+export async function listApps() {
+  const { data } = await api.get('/api/apps');
   return data;
 }
 

@@ -8,6 +8,7 @@ from database import get_db
 from models import Review
 from schemas import CompetitorRequest
 from services.ai_service import AIService
+from services.package_utils import normalize_package
 from services.scraper import ScrapeService
 from services.analysis_service import AnalysisService
 
@@ -20,6 +21,7 @@ _analyser = AnalysisService()
 
 def _get_or_fetch_stats(package: str, db: Session) -> dict:
     """Return per-package aggregate stats, fetching if not yet in DB."""
+    package = normalize_package(package)
     reviews = db.query(Review).filter(Review.app_package == package).all()
 
     if not reviews:
@@ -59,10 +61,13 @@ def _get_or_fetch_stats(package: str, db: Session) -> dict:
 
     return {
         "package": package,
+        "package_name": package,
         "total_reviews": total,
+        "review_count": total,
         "avg_rating": avg_rating,
         "sentiment_breakdown": sentiment_breakdown,
-        "top_topics": top_topics,
+        "top_topics": [t for t, _ in sorted(top_topics.items(), key=lambda kv: -kv[1])],
+        "top_topic_counts": dict(sorted(top_topics.items(), key=lambda kv: -kv[1])),
     }
 
 
@@ -77,6 +82,10 @@ def compare_competitors(request: CompetitorRequest, db: Session = Depends(get_db
     return {
         "package_a": stats_a,
         "package_b": stats_b,
+        # Frontend-friendly aliases (app_a/app_b/summary)
+        "app_a": stats_a,
+        "app_b": stats_b,
+        "summary": summary,
         "ai_summary": summary,
         "sentiment_gap": {
             "positive_delta": (

@@ -15,6 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 load_dotenv()
 
 import database as _db  # noqa: E402 — after load_dotenv
+from fastapi import APIRouter, Depends  # noqa: E402
 from routers import analysis, chatbot, competitor, ingestion, release_notes, replies  # noqa: E402
 
 logging.basicConfig(level=logging.INFO)
@@ -54,6 +55,20 @@ app.include_router(replies.router)
 app.include_router(competitor.router)
 app.include_router(release_notes.router)
 app.include_router(chatbot.router)
+
+# GET /api/apps — list ingested packages (canonical route)
+apps_router = APIRouter(prefix="/api", tags=["apps"])
+
+
+@apps_router.get("/apps")
+def list_apps(db=Depends(_db.get_db)):
+    """Return every package that has been ingested, with review counts."""
+    from routers.ingestion import _list_apps
+
+    return _list_apps(db)
+
+
+app.include_router(apps_router)
 
 
 @app.get("/health", tags=["health"])
