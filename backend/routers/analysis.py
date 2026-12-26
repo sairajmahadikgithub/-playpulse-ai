@@ -1,7 +1,7 @@
 """
 analysis.py — Review listing, stats, and alert endpoints.
 """
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
@@ -92,7 +92,7 @@ def _compute_alert(package_name: str, reviews: list[Review]) -> AlertStatus:
     spike_detected = True if one_two_star_count > 10 OR crash_mentions > 5.
     Uses all stored reviews (date parsing is best-effort).
     """
-    cutoff_date = (datetime.utcnow() - timedelta(days=7)).date()
+    cutoff_date = (datetime.now(timezone.utc) - timedelta(days=7)).date()
 
     one_two_star = 0
     crash_count = 0

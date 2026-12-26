@@ -5,7 +5,7 @@ Fetches public reviews (read-only) and stores them in SQLite.
 No review or rating is ever posted to Google Play Store.
 """
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
@@ -81,7 +81,7 @@ def ingest_reviews(request: IngestRequest, db: Session = Depends(get_db)):
     # Update AppMeta
     meta = db.get(AppMeta, package)
     if meta:
-        meta.last_fetched = datetime.utcnow().isoformat()
+        meta.last_fetched = datetime.now(timezone.utc).isoformat()
         meta.total_reviews = (
             db.query(Review).filter(Review.app_package == package).count()
         )
@@ -89,7 +89,7 @@ def ingest_reviews(request: IngestRequest, db: Session = Depends(get_db)):
         db.add(
             AppMeta(
                 package_name=package,
-                last_fetched=datetime.utcnow().isoformat(),
+                last_fetched=datetime.now(timezone.utc).isoformat(),
                 total_reviews=(
                     db.query(Review).filter(Review.app_package == package).count()
                 ),
